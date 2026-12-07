@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.obj
+*.lst
+*.map
+*.exe
+*.dll
+*.zip
+*.7z
+*.bak
+build/
+out/
+.env
+.env.*
+session.xml

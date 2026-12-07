@@ -1,0 +1,242 @@
+AAA	加法后调整未压缩 BCD，AL 得到个位，进位计入 AH。
+AAD	把 AH:AL 中两个未压缩十进制位合并成 AL，常用于 DIV 前。
+AAM	将 AL 按 10 拆成 AH 十位和 AL 个位，常用于 MUL 后。
+AAS	减法后调整未压缩 BCD，AL 保留个位，借位反映在 AH。
+ADC	带进位加法，目标 = 目标 + 源 + CF。链式多字加法使用。
+ADC_BASE	ADC 的 I/O 基址。按接线选定 IOY 片选。
+ADC_DELAY_COUNT	ADC 软件等待使用的延时循环次数。
+ADC_READ	转换完成后读取 ADC，AL 返回 8 位结果。
+ADC_SAMPLE_DELAY	启动 ADC 转换，软件延时后读取结果到 AL。
+ADC_SAMPLE_POLL	启动 ADC 转换，查询 EOC 后读取结果到 AL。
+ADC_START	向 ADC 写端口，启动 A/D 转换。
+ADD	相加并写回目标，更新算术标志。例 ADD AL,1。
+AH	AX 的高 8 位。
+AL	AX 的低 8 位，8 位 IN 和 OUT 经过 AL。
+ALIGN	将下一项对齐到指定边界。例 ALIGN 2。
+AND	逐位与，常用于保留指定的位。例 AND AL,0FH。
+ASSUME	告诉汇编器段寄存器对应哪个段。运行时由 MOV 等指令装入段值。
+AX	16 位累加器，由 AH、AL 组成。
+BH	BX 的高 8 位。
+BL	BX 的低 8 位。
+BP	16 位基址指针，使用 [BP] 寻址时默认段为 SS。
+BX	16 位基址寄存器，常用于索引数据表。
+BYTE	字节类型，常用 BYTE PTR 明确内存操作数为 8 位。
+CALL	把返回地址压栈并进入子程序，通常配合 RET。
+CBW	把 AL 的符号扩展到 AX，为有符号字节运算准备。
+CH	CX 的高 8 位。
+CL	CX 的低 8 位。8086 可用 CL 指定多位移位次数。
+CLC	将进位标志 CF 置 0。
+CLD	将方向标志 DF 置 0，串指令地址向高地址推进。
+CLI	清除 IF，暂时屏蔽 CPU 的可屏蔽硬件中断。
+CMC	反转进位标志 CF。
+CMP	比较两个操作数并更新标志，相当于仅计算差值的标志。
+CMPS	比较 DS:SI 与 ES:DI 指向的元素，元素宽度由类型决定。
+CMPSB	比较 DS:SI 与 ES:DI 处的字节，按 DF 更新 SI 和 DI。
+CMPSW	比较 DS:SI 与 ES:DI 处的字，按 DF 更新 SI 和 DI。
+COMMENT	汇编器伪指令，用指定字符界定多行注释。
+CS	代码段寄存器，与 IP 一起定位取指地址。
+CWD	将 AX 符号扩展成 DX:AX，常用于字长 IDIV 前。
+CX	16 位计数寄存器，供 LOOP 和 REP 隐含使用。
+DAA	加法后把 AL 调整成压缩 BCD。
+DAC_BASE	DAC 的 I/O 基址。按实际 IOY 片选配置。
+DAC_SAW_STEP	输出当前锯齿波样点并推进到下一点。
+DAC_SQUARE_STEP	输出当前方波样点并切换下一个高低电平码。
+DAC_STAIR_LEVELS	阶梯波使用的阶梯级数。
+DAC_STAIR_STEP	输出当前阶梯波样点并推进阶梯索引。
+DAC_TRIANGLE_STEP	输出一个三角波样点并更新方向与下一点。
+DAC_WRITE	写 DAC 输出码。模板约定 AL 为 0～255。
+DAS	减法后把 AL 调整成压缩 BCD。
+DB	定义一个或多个字节。例 DIGITS DB 6 DUP(0)。
+DD	定义一个或多个双字，每项占 4 字节。
+DEC	目标减 1，影响算术标志，保留 CF。
+DH	DX 的高 8 位。
+DI	16 位目的变址寄存器，串操作目标常用 ES:DI。
+DIGITS	六位数码管的段码缓冲区，由刷新子程序读取。
+DIV	无符号除法。字节：AX ÷ 源，商 AL、余 AH。字：DX:AX ÷ 源，商 AX、余 DX。
+DL	DX 的低 8 位。
+DQ	定义一个或多个四字，每项占 8 字节。
+DS	数据段寄存器，一般数据寻址默认使用。
+DT	定义一个或多个十字节数据项。
+DUP	重复定义数据。例 DW 128 DUP(?) 预留 128 个字。
+DW	定义一个或多个字，每项占 2 字节。
+DWORD	双字类型。DWORD PTR 指定 32 位内存操作数。
+DX	16 位数据寄存器。可保存 IN/OUT 的端口地址。
+ELSE	汇编期条件指令，开始另一分支。
+END	结束汇编源文件。例 END START 指定程序入口。
+ENDIF	结束 IF、IFDEF 等汇编期条件块。
+ENDM	结束 MACRO 定义。
+ENDP	结束 PROC 过程定义，和同名过程配对。
+ENDS	结束 SEGMENT 段定义，和同名段配对。
+EQU	定义汇编时引用的常量符号，占用 0 字节。例 PPI_BASE EQU 0600H。
+ES	附加段寄存器，串指令的目的段。
+ESC	8086 向外部协处理器提供扩展操作码。
+EVEN	将下一数据项或指令对齐到偶数地址。
+EXTRN	声明在其他目标模块定义的外部符号及其类型。
+FAR	远地址类型，转移使用段值和偏移，远返回用 RETF。
+FLAGS	标志寄存器，含 CF、ZF、IF、DF 等状态与控制位。
+GROUP	把多个段组成同一个汇编组，常见于 DGROUP。
+HLT	暂停 CPU 取指，等待可响应中断或复位。
+IDIV	有符号除法。字节商 AL、余 AH。字商 AX、余 DX。
+IF	汇编时计算条件，只汇编成立的分支。
+IFDEF	符号已定义时汇编此分支。
+IFNDEF	符号尚未定义时汇编此分支。
+IMUL	有符号乘法。8086 单操作数形式，结果在 AX 或 DX:AX。
+IN	读 I/O 端口到 AL 或 AX。例 IN AL,DX。
+INC	目标加 1，影响算术标志，保留 CF。
+INCLUDE	在汇编时把指定文件的文本插入当前位置。
+INT	触发指定类型号的软件中断，处理过程用 IRET 返回。
+INTO	OF=1 时触发 4 号溢出中断。
+IP	指令偏移寄存器，与 CS 一起确定取指地址。
+IRET	从中断返回，依次恢复 IP、CS、FLAGS。
+JA	无符号大于时跳转，CF=0 且 ZF=0。
+JAE	无符号大于等于时跳转，CF=0。
+JB	无符号小于时跳转，CF=1。
+JBE	无符号小于等于时跳转，CF=1 或 ZF=1。
+JC	CF=1 时跳转，可判断进位或借位。
+JCXZ	CX=0 时跳转，直接检查 CX。
+JE	相等时跳转，ZF=1。
+JG	有符号大于时跳转，ZF=0 且 SF=OF。
+JGE	有符号大于等于时跳转，SF=OF。
+JL	有符号小于时跳转，SF 与 OF 不同。
+JLE	有符号小于等于时跳转，ZF=1 或 SF 与 OF 不同。
+JMP	无条件跳转，跳转后不自动返回。
+JNA	无符号小于等于时跳转，同 JBE。
+JNAE	无符号小于时跳转，同 JB。
+JNB	无符号大于等于时跳转，同 JAE。
+JNBE	无符号大于时跳转，同 JA。
+JNC	CF=0 时跳转。
+JNE	不相等时跳转，ZF=0。
+JNG	有符号小于等于时跳转，同 JLE。
+JNGE	有符号小于时跳转，同 JL。
+JNL	有符号大于等于时跳转，同 JGE。
+JNLE	有符号大于时跳转，同 JG。
+JNO	OF=0 时跳转。
+JNP	PF=0 时跳转，结果低字节中 1 的个数为奇数。
+JNS	SF=0 时跳转，结果符号位为 0。
+JNZ	ZF=0 时跳转，常用于非零判断。
+JO	OF=1 时跳转，常用于有符号溢出判断。
+JP	PF=1 时跳转，结果低字节中 1 的个数为偶数。
+JPE	偶校验时跳转，同 JP。
+JPO	奇校验时跳转，同 JNP。
+JS	SF=1 时跳转，结果符号位为 1。
+JZ	ZF=1 时跳转，常用于零值判断。
+KEY_READ	扫描矩阵键盘，AL 返回键号，FFH 表示无键。
+KEY_STABLE_FRAMES	按键消抖所要求的连续稳定扫描帧数。
+LABEL	在当前位置定义带类型的标签。例 TABLE LABEL BYTE。
+LAHF	把 SF、ZF、AF、PF、CF 等状态标志读入 AH。
+LDS	从内存读入一个远指针，偏移交给目标寄存器，段值交给 DS。
+LEA	取有效地址偏移。例 LEA SI,TABLE 得到表首偏移。
+LENGTH	传统汇编运算符，取得数据定义的长度值。DUP 定义常用于取重复次数。
+LES	从内存读入一个远指针，偏移交给目标寄存器，段值交给 ES。
+LOCAL	定义宏局部符号，同一宏多次展开时各自独立。
+LOCK	为允许的内存读改写指令加锁前缀。
+LODS	从 DS:SI 取元素到累加器，按 DF 调整 SI。
+LODSB	从 DS:SI 读字节到 AL，按 DF 调整 SI。
+LODSW	从 DS:SI 读字到 AX，按 DF 调整 SI。
+LOOP	先将 CX 减 1，CX 仍非零时跳转。
+LOOPE	CX 减 1 后，CX 非零且 ZF=1 时跳转。
+LOOPNE	CX 减 1 后，CX 非零且 ZF=0 时跳转。
+LOOPNZ	CX 非零且 ZF=0 时继续循环，同 LOOPNE。
+LOOPZ	CX 非零且 ZF=1 时继续循环，同 LOOPE。
+MACRO	定义汇编宏，调用时展开指令。用 ENDM 结束。
+MOD	汇编期取余运算符。例 17 MOD 5 结果为 2。
+MOV	复制源到目标。8086 的普通 MOV 要求至多一个内存操作数。
+MOVS	从 DS:SI 复制元素到 ES:DI，按 DF 更新指针。
+MOVSB	从 DS:SI 复制一个字节到 ES:DI，常与 REP 配合。
+MOVSW	从 DS:SI 复制一个字到 ES:DI，常与 REP 配合。
+MUL	无符号乘法。AL × 字节得到 AX，AX × 字得到 DX:AX。
+NEAR	近地址类型，段内 CALL 或 JMP 只改变偏移。
+NEG	取二进制补码，相当于 0 减操作数。
+NOP	空指令，执行后继续下一条。
+NOT	按位取反，保持标志位。
+OFFSET	汇编期取得符号在其段内的偏移。例 MOV SI,OFFSET TABLE。
+OR	按位或，常用于将指定位置 1。
+ORG	设置当前段内的汇编偏移。
+OUT	从 AL 或 AX 写到 I/O 端口。例 OUT DX,AL。
+PAGE	设置传统汇编列表的版式。
+PIC_INSTALL	安装 8259 中断向量并初始化中断控制器。
+PIC_MASK	8259 中断屏蔽字，对应位为 1 表示屏蔽该 IRQ。
+PIC_STOP	屏蔽 IR6 和 IR7，保留 8259 其他路的屏蔽设置。
+PIC_TAKE6	取走并清零已登记的 MIR6 中断事件数，结果在 AL。
+PIC_TAKE7	取走并清零已登记的 MIR7 中断事件数，结果在 AL。
+PIT_BASE	8254 的 I/O 基址，由片选 IOY 决定。
+PIT_CNT0	8254 计数器 0 的数据端口。
+PIT_CTRL	8254 控制端口，写控制字或读回命令。
+PIT_MODE0	用 AX 的初值装载计数器 0，计满时 OUT0 变高。
+PIT_MODE3	用 AX 的初值装载计数器 0，OUT0 持续输出方波。
+PIT_OUT0	读取 OUT0 状态，AL 返回 00H 表示低，80H 表示高。
+POP	从栈顶取一个字到目标，SP 增加 2。
+POPF	从栈中恢复 FLAGS。
+PPI_BASE	8255 的 I/O 基址，由片选 IOY 决定。
+PPI_CONTROL	8255 方式控制字，决定端口方向与工作方式。
+PPI_CTRL	8255 控制端口，通常是 PPI_BASE+06H。
+PPI_PA	8255 的 PA 数据端口，通常是 PPI_BASE。
+PPI_PB	8255 的 PB 数据端口，通常是 PPI_BASE+02H。
+PPI_PC	8255 的 PC 数据端口，通常是 PPI_BASE+04H。
+PPI_READ_PA	读取 8255 PA，返回值在 AL。
+PPI_READ_PC	读取 8255 PC，返回值在 AL。
+PPI_SET_MODE	把 AL 中的控制字写入 8255 控制端口。
+PPI_WRITE_PA	将 AL 写入 8255 PA 数据端口。
+PPI_WRITE_PB	将 AL 写入 8255 PB 数据端口。
+PPI_WRITE_PC	将 AL 写入 8255 PC 数据端口。
+PROC	定义命名过程，使用同名 ENDP 结束。
+PTR	给操作数指定类型。例 MOV BYTE PTR [BX],0。
+PUBLIC	将符号导出，供其他目标模块链接使用。
+PUSH	将一个字压栈，SP 减少 2。8086 可先装寄存器再压入常数。
+PUSHF	把 FLAGS 压入栈中。
+RCL	经过 CF 循环左移，最高位进入 CF。
+RCR	经过 CF 循环右移，最低位进入 CF。
+REP	按 CX 重复执行串指令，直到 CX 减到 0。
+REPE	串比较或扫描时，CX 非零且 ZF=1 则继续重复。
+REPNE	串比较或扫描时，CX 非零且 ZF=0 则继续重复。
+REPNZ	重复到 ZF=1 或 CX=0，同 REPNE。
+REPZ	重复到 ZF=0 或 CX=0，同 REPE。
+RET	从子程序返回，近返回从栈中取回 IP。
+RETF	远返回，从栈中取回 IP 和 CS。
+ROL	循环左移，最高位回到最低位并进入 CF。
+ROR	循环右移，最低位回到最高位并进入 CF。
+SAHF	用 AH 中对应位恢复 SF、ZF、AF、PF、CF。
+SAL	算术左移，低位补 0，效果同 SHL。
+SAR	算术右移，高位补原符号位。
+SBB	带借位减法，目标 = 目标 - 源 - CF。
+SCAS	比较累加器与 ES:DI 指向的数据，按 DF 调整 DI。
+SCASB	将 AL 与 ES:DI 处的字节比较并调整 DI。
+SCASW	将 AX 与 ES:DI 处的字比较并调整 DI。
+SEG	汇编期取得符号的段部分。可配合 OFFSET 取得远地址。
+SEGMENT	声明一个段，使用同名 ENDS 结束。
+SEG_BLANK	立即关闭数码管的段选和位选，保留显示缓冲区。
+SEG_CLEAR	清空数码管的段码缓冲区。
+SEG_DELAY_COUNT	动态扫描时单个数码管的延时循环次数。
+SEG_ENCODE	将 AL 中的 0～15 转换为对应七段数码管段码。
+SEG_REFRESH	扫描一遍六位数码管，需在主循环反复调用。
+SEG_SHOW_MMSS	把分秒时间编码到显示缓冲。输入格式看当前模板注释。
+SEG_SHOW_U8	将 AL 中的无符号字节转为百、十、个三位段码。
+SHL	逻辑左移，低位补 0，移出最高位进入 CF。
+SHORT	指定短跳转，8086 相对位移用有符号 8 位表示。
+SHR	逻辑右移，高位补 0，移出最低位进入 CF。
+SI	16 位源变址寄存器，串操作源通常用 DS:SI。
+SIZE	传统汇编运算符，返回 LENGTH × TYPE。
+SP	栈顶偏移，与 SS 一起定位栈顶。
+SRAM_READ_WORD	从 SRAM 读取一个字，SI 为字节偏移，AX 返回数据。
+SRAM_SEG	SRAM 映射所用的段地址。
+SRAM_WRITE_WORD	写入一个字到 SRAM。SI 为字节偏移，AX 为数据。
+SS	栈段寄存器，和 SP 配合管理栈。
+STC	将进位标志 CF 置 1。
+STD	将 DF 置 1，串指令的地址向低地址推进。
+STI	将 IF 置 1，下一条指令之后允许响应可屏蔽中断。
+STOS	把累加器的元素写到 ES:DI，按 DF 调整 DI。
+STOSB	把 AL 写到 ES:DI，按 DF 调整 DI。
+STOSW	把 AX 写到 ES:DI，按 DF 调整 DI。
+SUB	目标减源，结果写回目标并更新算术标志。
+TEST	按位与并更新标志，结果不写回。例 TEST AL,80H。
+TIM_LIMIT	计时器使用的上限或目标。具体单位见例程。
+TIM_SECONDS	保存计时秒值的变量。
+TIM_STATE	保存当前计时状态的变量。
+TITLE	给传统汇编列表设置标题。
+TYPE	汇编期取得变量元素的类型值。普通数据通常为每项字节数。
+WAIT	测试 8086 的 TEST 输入，等待协处理器等外部条件。
+WORD	字类型，常用 WORD PTR 指定 16 位内存操作数。
+XCHG	交换两个操作数的值，普通用法保持标志位。
+XLAT	查字节表。用 DS:BX 为首地址，取表中 AL 索引处的值返回到 AL。
+XLATB	字节查表，与 XLAT 同义。
+XOR	按位异或。例 XOR AX,AX 将 AX 清零。
